@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ElectroFlix — Power Your World</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --neon: #00f5ff;
+    --orange: #ff6b00;
+    --dark: #080c14;
+    --card: #0d1421;
+    --border: #1a2540;
+    --text: #c8d8f0;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--dark); }
+  ::-webkit-scrollbar-thumb { background: var(--neon); border-radius: 2px; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(8,12,20,0.9);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px;
+  }
+
+  .logo {
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    font-size: 1.5rem;
+    color: var(--white);
+    letter-spacing: 2px;
+  }
+  .logo span { color: var(--neon); }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--text); text-decoration: none; font-size: 0.9rem;
+    font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--neon); }
+
+  .nav-right { display: flex; gap: 1rem; align-items: center; }
+  .cart-btn {
+    background: none; border: 1px solid var(--neon);
+    color: var(--neon); padding: 8px 20px;
+    border-radius: 4px; cursor: pointer;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600; font-size: 0.85rem;
+    transition: all 0.3s;
+  }
+  .cart-btn:hover { background: var(--neon); color: var(--dark); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 100px 5% 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 60% at 70% 50%, rgba(0,245,255,0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(255,107,0,0.08) 0%, transparent 60%);
+  }
+
+  .grid-lines {
+    position: absolute; inset: 0;
+    background-image: 
+      linear-gradient(rgba(0,245,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,245,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-content { position: relative; z-index: 2; max-width: 600px; }
+
+  .hero-tag {
+    display: inline-block;
+    border: 1px solid var(--orange);
+    color: var(--orange);
+    font-size: 0.75rem; letter-spacing: 3px;
+    padding: 6px 16px; border-radius: 2px;
+    text-transform: uppercase; margin-bottom: 1.5rem;
+    font-weight: 600;
+  }
+
+  .hero h1 {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 .glow {
+    color: var(--neon);
+    text-shadow: 0 0 30px rgba(0,245,255,0.5);
+  }
+
+  .hero p {
+    font-size: 1.1rem; line-height: 1.7;
+    color: var(--text); margin-bottom: 2.5rem;
+    max-width: 480px;
+  }
+
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--neon), #0099cc);
+    color: var(--dark); padding: 14px 32px;
+    border: none; border-radius: 4px; cursor: pointer;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 0.95rem;
+    letter-spacing: 1px; text-transform: uppercase;
+    transition: all 0.3s;
+    box-shadow: 0 0 20px rgba(0,245,255,0.3);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 35px rgba(0,245,255,0.5); }
+
+  .btn-secondary {
+    background: none; border: 1px solid var(--border);
+    color: var(--white); padding: 14px 32px;
+    border-radius: 4px; cursor: pointer;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600; font-size: 0.95rem;
+    letter-spacing: 1px; text-transform: uppercase;
+    transition: all 0.3s;
+  }
+  .btn-secondary:hover { border-color: var(--neon); color: var(--neon); }
+
+  .hero-visual {
+    position: absolute; right: 5%; top: 50%;
+    transform: translateY(-50%);
+    width: 45%; max-width: 500px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 16px; z-index: 2;
+  }
+
+  .hero-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 10px;
+    transition: all 0.3s;
+    animation: float 4s ease-in-out infinite;
+  }
+  .hero-card:nth-child(2) { animation-delay: 1s; margin-top: 30px; }
+  .hero-card:nth-child(3) { animation-delay: 0.5s; }
+  .hero-card:nth-child(4) { animation-delay: 1.5s; margin-top: 30px; }
+  .hero-card:hover { border-color: var(--neon); transform: translateY(-5px); }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .hero-card .icon { font-size: 2rem; }
+  .hero-card .prod-name { font-size: 0.8rem; font-weight: 700; color: var(--white); text-align: center; }
+  .hero-card .prod-price { font-size: 0.9rem; color: var(--neon); font-weight: 800; }
+  .hero-card .prod-badge {
+    font-size: 0.65rem; background: var(--orange);
+    color: white; padding: 2px 8px; border-radius: 2px;
+    font-weight: 700; text-transform: uppercase;
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--card);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 30px 5%;
+    display: flex; justify-content: space-around;
+    flex-wrap: wrap; gap: 20px;
+  }
+
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Orbitron', monospace;
+    font-size: 2rem; font-weight: 900;
+    color: var(--neon);
+  }
+  .stat-label { font-size: 0.8rem; color: var(--text); letter-spacing: 2px; text-transform: uppercase; }
+
+  /* CATEGORIES */
+  section { padding: 80px 5%; }
+
+  .section-header { margin-bottom: 3rem; }
+  .section-tag {
+    font-size: 0.75rem; letter-spacing: 4px;
+    color: var(--orange); text-transform: uppercase;
+    font-weight: 700; margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    font-weight: 700; color: var(--white);
+  }
+
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+  }
+
+  .cat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px; padding: 30px 20px;
+    text-align: center; cursor: pointer;
+    transition: all 0.3s;
+  }
+  .cat-card:hover {
+    border-color: var(--neon);
+    background: rgba(0,245,255,0.05);
+    transform: translateY(-4px);
+  }
+  .cat-icon { font-size: 2.5rem; margin-bottom: 12px; }
+  .cat-name { font-weight: 700; font-size: 0.9rem; color: var(--white); }
+  .cat-count { font-size: 0.75rem; color: var(--text); margin-top: 4px; }
+
+  /* PRODUCTS */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
+  }
+
+  .product-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden;
+    transition: all 0.3s; cursor: pointer;
+    position: relative;
+  }
+  .product-card:hover {
+    border-color: var(--neon);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 20px rgba(0,245,255,0.1);
+  }
+
+  .product-img {
+    width: 100%; height: 200px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem;
+    background: linear-gradient(135deg, #0d1a2e, #0a1525);
+    position: relative; overflow: hidden;
+  }
+  .product-img::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at center, rgba(0,245,255,0.05), transparent 70%);
+  }
+
+  .badge {
+    position: absolute; top: 12px; left: 12px;
+    background: var(--orange); color: white;
+    font-size: 0.7rem; font-weight: 800;
+    padding: 4px 10px; border-radius: 4px;
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+  .badge.new { background: var(--neon); color: var(--dark); }
+
+  .wishlist-btn {
+    position: absolute; top: 12px; right: 12px;
+    background: rgba(0,0,0,0.5); border: none;
+    color: var(--text); width: 36px; height: 36px;
+    border-radius: 50%; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; transition: all 0.3s;
+  }
+  .wishlist-btn:hover { background: var(--neon); color: var(--dark); }
+
+  .product-info { padding: 20px; }
+  .product-brand { font-size: 0.7rem; color: var(--neon); text-transform: uppercase; letter-spacing: 2px; font-weight: 700; }
+  .product-name { font-size: 1rem; font-weight: 700; color: var(--white); margin: 6px 0; }
+  .product-rating { display: flex; gap: 2px; align-items: center; margin-bottom: 12px; }
+  .stars { color: #ffc107; font-size: 0.8rem; }
+  .rating-count { font-size: 0.75rem; color: var(--text); margin-left: 6px; }
+
+  .product-price {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 16px;
+  }
+  .price-current {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.3rem; font-weight: 700; color: var(--white);
+  }
+  .price-old { font-size: 0.9rem; color: #666; text-decoration: line-through; }
+  .price-off { font-size: 0.75rem; color: #4caf50; font-weight: 700; }
+
+  .add-cart {
+    width: 100%; padding: 12px;
+    background: linear-gradient(135deg, var(--neon), #0099cc);
+    border: none; border-radius: 8px;
+    color: var(--dark); font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 0.85rem;
+    text-transform: uppercase; letter-spacing: 1px;
+    cursor: pointer; transition: all 0.3s;
+  }
+  .add-cart:hover { opacity: 0.9; transform: translateY(-1px); }
+
+  /* FEATURED BANNER */
+  .featured-banner {
+    background: linear-gradient(135deg, #0d1421 0%, #0a1a2e 50%, #051020 100%);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 60px 5%;
+    display: flex; align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap; gap: 40px;
+    position: relative; overflow: hidden;
+    margin: 0 5% 80px;
+  }
+  .featured-banner::before {
+    content: '';
+    position: absolute; top: -50%; right: -10%;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(0,245,255,0.08), transparent 70%);
+    border-radius: 50%;
+  }
+
+  .featured-content { position: relative; z-index: 2; }
+  .featured-tag { color: var(--orange); font-size: 0.8rem; letter-spacing: 3px; font-weight: 700; text-transform: uppercase; margin-bottom: 1rem; }
+  .featured-title {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 900; color: var(--white);
+    line-height: 1.2; margin-bottom: 1rem;
+  }
+  .featured-title .accent { color: var(--neon); }
+  .featured-desc { color: var(--text); margin-bottom: 2rem; max-width: 400px; }
+  .featured-price {
+    font-family: 'Orbitron', monospace;
+    font-size: 2.5rem; font-weight: 900; color: var(--neon);
+    margin-bottom: 2rem;
+  }
+  .featured-price span { font-size: 1rem; color: var(--text); }
+
+  .featured-visual {
+    position: relative; z-index: 2;
+    font-size: 8rem; text-align: center;
+    filter: drop-shadow(0 0 30px rgba(0,245,255,0.3));
+    animation: float 3s ease-in-out infinite;
+  }
+
+  /* PAYMENT SECTION */
+  .payment-section {
+    background: var(--card);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 40px 5%;
+    text-align: center;
+  }
+  .payment-title { font-size: 0.8rem; letter-spacing: 3px; color: var(--text); text-transform: uppercase; margin-bottom: 1.5rem; }
+  .payment-logos { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; align-items: center; }
+  .pay-logo {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 20px;
+    font-size: 0.85rem; font-weight: 700;
+    color: var(--white); letter-spacing: 1px;
+  }
+  .pay-logo.upi { color: var(--neon); border-color: rgba(0,245,255,0.3); }
+
+  /* CART SIDEBAR */
+  .cart-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 200; opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .cart-overlay.active { opacity: 1; pointer-events: all; }
+
+  .cart-sidebar {
+    position: fixed; right: -420px; top: 0; bottom: 0;
+    width: 420px; max-width: 100%;
+    background: #0d1421;
+    border-left: 1px solid var(--border);
+    z-index: 201; padding: 30px;
+    transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow-y: auto;
+  }
+  .cart-sidebar.active { right: 0; }
+
+  .cart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+  .cart-title { font-family: 'Orbitron', monospace; font-size: 1.2rem; font-weight: 700; color: var(--white); }
+  .close-btn { background: none; border: none; color: var(--text); font-size: 1.5rem; cursor: pointer; }
+
+  .cart-item {
+    display: flex; gap: 16px; align-items: center;
+    padding: 16px 0; border-bottom: 1px solid var(--border);
+  }
+  .cart-item-icon { font-size: 2.5rem; min-width: 50px; text-align: center; }
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-weight: 700; color: var(--white); font-size: 0.9rem; }
+  .cart-item-price { color: var(--neon); font-family: 'Orbitron', monospace; font-weight: 700; margin-top: 4px; }
+
+  .cart-qty { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
+  .qty-btn {
+    background: var(--border); border: none;
+    color: var(--white); width: 28px; height: 28px;
+    border-radius: 4px; cursor: pointer; font-size: 1rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .qty-num { font-weight: 700; color: var(--white); min-width: 20px; text-align: center; }
+
+  .cart-total {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+  .cart-total-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.9rem; }
+  .cart-total-final { display: flex; justify-content: space-between; font-weight: 800; font-size: 1.1rem; color: var(--white); }
+  .cart-total-final span:last-child { color: var(--neon); font-family: 'Orbitron', monospace; }
+
+  .checkout-btn {
+    width: 100%; padding: 16px;
+    background: linear-gradient(135deg, var(--neon), #0099cc);
+    border: none; border-radius: 8px;
+    color: var(--dark); font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1rem;
+    text-transform: uppercase; letter-spacing: 2px;
+    cursor: pointer; transition: all 0.3s;
+    margin-bottom: 12px;
+  }
+  .checkout-btn:hover { opacity: 0.9; transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer {
+    background: #050810;
+    border-top: 1px solid var(--border);
+    padding: 60px 5% 30px;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px; margin-bottom: 40px;
+  }
+  .footer-brand .logo { font-size: 1.3rem; margin-bottom: 1rem; display: block; }
+  .footer-desc { font-size: 0.85rem; color: var(--text); line-height: 1.7; }
+  .footer-col h4 { font-weight: 700; color: var(--white); margin-bottom: 1rem; font-size: 0.9rem; letter-spacing: 1px; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 8px; }
+  .footer-col ul li a { color: var(--text); text-decoration: none; font-size: 0.85rem; transition: color 0.3s; }
+  .footer-col ul li a:hover { color: var(--neon); }
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    display: flex; justify-content: space-between;
+    align-items: center; flex-wrap: wrap; gap: 10px;
+  }
+  .footer-copy { font-size: 0.8rem; color: #555; }
+  .footer-copy span { color: var(--neon); }
+
+  /* TOAST */
+  .toast {
+    position: fixed; bottom: 30px; left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--neon); color: var(--dark);
+    padding: 14px 28px; border-radius: 8px;
+    font-weight: 800; font-size: 0.9rem;
+    z-index: 300; transition: transform 0.4s;
+    letter-spacing: 1px;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 900px) {
+    .hero-visual { display: none; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">ELECTRO<span>FLIX</span></div>
+  <ul class="nav-links">
+    <li><a href="#" data-page="home" onclick="showPage('home');return false;">Home</a></li>
+    <li><a href="#" data-page="home" onclick="scrollToProducts();return false;">Products</a></li>
+    <li><a href="#" data-page="deals" onclick="scrollToDeals();return false;">Deals</a></li>
+    <li><a href="#" data-page="brands" onclick="showPage('brands');return false;">Brands</a></li>
+    <li><a href="#" data-page="support" onclick="showPage('support');return false;">Support</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="cart-btn" id="cartCount" onclick="openCart()">🛒 Cart (2)</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="grid-lines"></div>
+  <div class="hero-content">
+    <div class="hero-tag">⚡ New Arrivals — 2026</div>
+    <h1>Power Your<br><span class="glow">World</span> With<br>ElectroFlix</h1>
+    <p>India's premier destination for electric accessories. Smart gadgets, cables, chargers, and more — delivered fast, priced right.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="scrollToProducts()">Shop Now →</button>
+      <button class="btn-secondary" onclick="scrollToDeals()">View Deals</button>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="icon">🎧</div>
+      <div class="prod-name">Pro Earbuds</div>
+      <div class="prod-price">₹1,299</div>
+      <div class="prod-badge">Hot</div>
+    </div>
+    <div class="hero-card">
+      <div class="icon">⚡</div>
+      <div class="prod-name">GaN Charger</div>
+      <div class="prod-price">₹899</div>
+      <div class="prod-badge new">New</div>
+    </div>
+    <div class="hero-card">
+      <div class="icon">🔋</div>
+      <div class="prod-name">Power Bank</div>
+      <div class="prod-price">₹1,799</div>
+      <div class="prod-badge">-30%</div>
+    </div>
+    <div class="hero-card">
+      <div class="icon">🖱️</div>
+      <div class="prod-name">Smart Mouse</div>
+      <div class="prod-price">₹649</div>
+      <div class="prod-badge new">New</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat"><div class="stat-num">50K+</div><div class="stat-label">Happy Customers</div></div>
+  <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Products</div></div>
+  <div class="stat"><div class="stat-num">2hr</div><div class="stat-label">Express Delivery</div></div>
+  <div class="stat"><div class="stat-num">4.9★</div><div class="stat-label">Avg Rating</div></div>
+</div>
+
+<!-- CATEGORIES -->
+<section>
+  <div class="section-header">
+    <div class="section-tag">Browse by Category</div>
+    <div class="section-title">Shop by Type</div>
+  </div>
+  <div class="categories-grid">
+    <div class="cat-card" onclick="filterCategory('Audio')"><div class="cat-icon">🎧</div><div class="cat-name">Audio</div><div class="cat-count">84 products</div></div>
+    <div class="cat-card" onclick="filterCategory('Chargers')"><div class="cat-icon">⚡</div><div class="cat-name">Chargers</div><div class="cat-count">120 products</div></div>
+    <div class="cat-card" onclick="filterCategory('Power Banks')"><div class="cat-icon">🔋</div><div class="cat-name">Power Banks</div><div class="cat-count">45 products</div></div>
+    <div class="cat-card" onclick="filterCategory('Smart Lights')"><div class="cat-icon">💡</div><div class="cat-name">Smart Lights</div><div class="cat-count">60 products</div></div>
+    <div class="cat-card" onclick="filterCategory('PC Accessories')"><div class="cat-icon">🖥️</div><div class="cat-name">PC Accessories</div><div class="cat-count">95 products</div></div>
+    <div class="cat-card" onclick="filterCategory('Mobile Accessories')"><div class="cat-icon">📱</div><div class="cat-name">Mobile Acc.</div><div class="cat-count">150 products</div></div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCT -->
+<div class="featured-banner">
+  <div class="featured-content">
+    <div class="featured-tag">⚡ Deal of the Day</div>
+    <div class="featured-title">65W GaN<br><span class="accent">Turbo Charger</span></div>
+    <div class="featured-desc">Charge 3 devices simultaneously. USB-C + USB-A. Compatible with all phones, laptops & tablets.</div>
+    <div class="featured-price">₹899 <span style="text-decoration:line-through; margin-left:10px;">₹1,499</span></div>
+    <div style="display:flex;gap:12px;">
+      <button class="btn-primary" onclick="addToCart('GaN Charger 65W', '₹899', '⚡')">Add to Cart</button>
+      <button class="btn-secondary" onclick="openProduct(2)">View Details</button>
+    </div>
+  </div>
+  <div class="featured-visual">⚡</div>
+</div>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="section-header">
+    <div class="section-tag">Trending Now</div>
+    <div class="section-title">Best Sellers</div>
+  </div>
+  <div class="products-grid">
+
+    <div class="product-card">
+      <div class="product-img" onclick="openProduct(1)" style="cursor:pointer;">
+        🎧
+        <span class="badge">HOT</span>
+        <button class="wishlist-btn" onclick="event.stopPropagation();toggleWishlist(this,'Pro Wireless Earbuds ANC')">♡</button>
+      </div>
+      <div class="product-info">
+        <div class="product-brand">ElectroFlix</div>
+        <div class="product-name" onclick="openProduct(1)" style="cursor:pointer;">Pro Wireless Earbuds ANC</div>
+        <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(1.2k)</span></div>
+        <div class="product-price">
+          <span class="price-current">₹1,299</span>
+          <span class="price-old">₹2,499</span>
+          <span class="price-off">48% OFF</span>
+        </div>
+        <button class="add-cart" onclick="addToCart('Pro Wireless Earbuds ANC', '₹1299', '🎧')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img" onclick="openProduct(2)" style="cursor:pointer;">
+        🔋
+        <span class="badge new">NEW</span>
+        <button class="wishlist-btn" onclick="event.stopPropagation();toggleWishlist(this,'20000mAh Power Bank PD')">♡</button>
+      </div>
+      <div class="product-info">
+        <div class="product-brand">PowerMax</div>
+        <div class="product-name" onclick="openProduct(2)" style="cursor:pointer;">20000mAh Power Bank PD</div>
+        <div class="product-rating"><span class="stars">★★★★☆</span><span class="rating-count">(856)</span></div>
+        <div class="product-price">
+          <span class="price-current">₹1,799</span>
+          <span class="price-old">₹2,599</span>
+          <span class="price-off">31% OFF</span>
+        </div>
+        <button class="add-cart" onclick="addToCart('20000mAh Power Bank PD', '₹1799', '🔋')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img" onclick="openProduct(3)" style="cursor:pointer;">
+        💡
+        <span class="badge">SALE</span>
+        <button class="wishlist-btn" onclick="event.stopPropagation();toggleWishlist(this,'RGB Smart LED Strip 5m')">♡</button>
+      </div>
+      <div class="product-info">
+        <div class="product-brand">SmartHome</div>
+        <div class="product-name" onclick="openProduct(3)" style="cursor:pointer;">RGB Smart LED Strip 5m</div>
+        <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(2.1k)</span></div>
+        <div class="product-price">
+          <span class="price-current">₹549</span>
+          <span class="price-old">₹899</span>
+          <span class="price-off">39% OFF</span>
+        </div>
+        <button class="add-cart" onclick="addToCart('RGB Smart LED Strip 5m', '₹549', '💡')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img" onclick="openProduct(4)" style="cursor:pointer;">
+        🖱️
+        <span class="badge new">NEW</span>
+        <button class="wishlist-btn" onclick="event.stopPropagation();toggleWishlist(this,'Wireless Silent Mouse')">♡</button>
+      </div>
+      <div class="product-info">
+        <div class="product-brand">TechPro</div>
+        <div class="product-name" onclick="openProduct(4)" style="cursor:pointer;">Wireless Silent Mouse</div>
+        <div class="product-rating"><span class="stars">★★★★☆</span><span class="rating-count">(432)</span></div>
+        <div class="product-price">
+          <span class="price-current">₹649</span>
+          <span class="price-old">₹999</span>
+          <span class="price-off">35% OFF</span>
+        </div>
+        <button class="add-cart" onclick="addToCart('Wireless Silent Mouse', '₹649', '🖱️')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img" onclick="openProduct(5)" style="cursor:pointer;">
+        🔌
+        <button class="wishlist-btn" onclick="event.stopPropagation();toggleWishlist(this,'USB-C Braided Cable 2m')">♡</button>
+      </div>
+      <div class="product-info">
+        <div class="product-brand">CablePro</div>
+        <div class="product-name" onclick="openProduct(5)" style="cursor:pointer;">USB-C Braided Cable 2m</div>
+        <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(3.4k)</span></div>
+        <div class="product-price">
+          <span class="price-current">₹299</span>
+          <span class="price-old">₹499</span>
+          <span class="price-off">40% OFF</span>
+        </div>
+        <button class="add-cart" onclick="addToCart('USB-C Braided Cable 2m', '₹299', '🔌')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img" onclick="openProduct(6)" style="cursor:pointer;">
+        📷
+        <span class="badge">HOT</span>
+        <button class="wishlist-btn" onclick="event.stopPropagation();toggleWishlist(this,'Mini Security Camera WiFi')">♡</button>
+      </div>
+      <div class="product-info">
+        <div class="product-brand">ElectroFlix</div>
+        <div class="product-name" onclick="openProduct(6)" style="cursor:pointer;">Mini Security Camera WiFi</div>
+        <div class="product-rating"><span class="stars">★★★★☆</span><span class="rating-count">(677)</span></div>
+        <div class="product-price">
+          <span class="price-current">₹1,499</span>
+          <span class="price-old">₹2,299</span>
+          <span class="price-off">35% OFF</span>
+        </div>
+        <button class="add-cart" onclick="addToCart('Mini Security Camera WiFi', '₹1499', '📷')">Add to Cart</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PAYMENT -->
+<div class="payment-section">
+  <div class="payment-title">Secure Payment Options</div>
+  <div class="payment-logos">
+    <div class="pay-logo upi">UPI</div>
+    <div class="pay-logo">Razorpay</div>
+    <div class="pay-logo">Visa</div>
+    <div class="pay-logo">Mastercard</div>
+    <div class="pay-logo">PhonePe</div>
+    <div class="pay-logo">GPay</div>
+    <div class="pay-logo">EMI</div>
+    <div class="pay-logo">COD</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo">ELECTRO<span>FLIX</span></span>
+      <p class="footer-desc">India's fastest growing electric accessories brand. Quality products, unbeatable prices, lightning-fast delivery.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#">All Products</a></li>
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Best Sellers</a></li>
+        <li><a href="#">Deals</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Track Order</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Warranty</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Privacy</a></li>
+        <li><a href="#">Terms</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 <span>ElectroFlix</span>. All rights reserved.</div>
+    <div class="footer-copy">Built by <span>NexaAI Web</span> ⚡</div>
+  </div>
+</footer>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <div class="cart-title">Your Cart</div>
+    <button class="close-btn" onclick="closeCart()">✕</button>
+  </div>
+  <div id="cartItems">
+    <div class="cart-item">
+      <div class="cart-item-icon">🎧</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">Pro Wireless Earbuds</div>
+        <div class="cart-item-price">₹1,299</div>
+        <div class="cart-qty">
+          <button class="qty-btn">-</button>
+          <span class="qty-num">1</span>
+          <button class="qty-btn">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="cart-item">
+      <div class="cart-item-icon">⚡</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">GaN Charger 65W</div>
+        <div class="cart-item-price">₹899</div>
+        <div class="cart-qty">
+          <button class="qty-btn">-</button>
+          <span class="qty-num">1</span>
+          <button class="qty-btn">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="cart-total">
+    <div class="cart-total-row"><span>Subtotal</span><span id="cartSubtotal">₹2,198</span></div>
+    <div class="cart-total-row"><span>Delivery</span><span style="color:#4caf50">FREE</span></div>
+    <div class="cart-total-row"><span>Discount</span><span style="color:#4caf50" id="cartDiscount">-₹200</span></div>
+    <div style="height:1px;background:var(--border);margin:12px 0;"></div>
+    <div class="cart-total-final"><span>Total</span><span id="cartTotal">₹1,998</span></div>
+  </div>
+  <button class="checkout-btn" onclick="checkout()">Proceed to Checkout →</button>
+  <button class="btn-secondary" style="width:100%;padding:12px;text-align:center;" onclick="closeCart()">Continue Shopping</button>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✓ Added to cart!</div>
+
+<script>
+  // ── CART STATE ──────────────────────────────────────────────
+  let cart = [
+    { id: 1, name: 'Pro Wireless Earbuds', price: 1299, icon: '🎧', qty: 1 },
+    { id: 2, name: 'GaN Charger 65W',      price: 899,  icon: '⚡', qty: 1 }
+  ];
+  let wishlist = new Set();
+  let nextId = 10;
+
+  // ── PRODUCTS DATA ────────────────────────────────────────────
+  const products = [
+    { id:1, name:'Pro Wireless Earbuds ANC', brand:'ElectroFlix', price:1299, old:2499, off:48, icon:'🎧', badge:'HOT',  rating:5, reviews:'1.2k', deal:false,
+      desc:'Active Noise Cancellation, 30hr battery, IPX5 waterproof. Works with all devices.' },
+    { id:2, name:'20000mAh Power Bank PD',   brand:'PowerMax',    price:1799, old:2599, off:31, icon:'🔋', badge:'NEW',  rating:4, reviews:'856',  deal:true,
+      desc:'65W PD fast charge, dual USB-A + USB-C output. Charges laptop + phone together.' },
+    { id:3, name:'RGB Smart LED Strip 5m',   brand:'SmartHome',   price:549,  old:899,  off:39, icon:'💡', badge:'SALE', rating:5, reviews:'2.1k', deal:true,
+      desc:'16 million colors, app-controlled, music sync mode. Easy peel-and-stick install.' },
+    { id:4, name:'Wireless Silent Mouse',    brand:'TechPro',     price:649,  old:999,  off:35, icon:'🖱️', badge:'NEW',  rating:4, reviews:'432',  deal:false,
+      desc:'2.4GHz wireless, 1600 DPI, silent click, 12-month battery life.' },
+    { id:5, name:'USB-C Braided Cable 2m',   brand:'CablePro',    price:299,  old:499,  off:40, icon:'🔌', badge:'',     rating:5, reviews:'3.4k', deal:true,
+      desc:'100W PD fast charge, 10Gbps data transfer, military-grade braiding.' },
+    { id:6, name:'Mini Security Camera WiFi',brand:'ElectroFlix', price:1499, old:2299, off:35, icon:'📷', badge:'HOT',  rating:4, reviews:'677',  deal:false,
+      desc:'1080p HD, night vision, motion alerts, 2-way audio, cloud + SD storage.' },
+  ];
+
+  // ── RENDER CART ──────────────────────────────────────────────
+  function renderCart() {
+    const container = document.getElementById('cartItems');
+    if (cart.length === 0) {
+      container.innerHTML = '<p style="color:#666;text-align:center;padding:40px 0;">Cart is empty 🛒</p>';
+    } else {
+      container.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div class="cart-item-icon">${item.icon}</div>
+          <div class="cart-item-info">
+            <div class="cart-item-name">${item.name}</div>
+            <div class="cart-item-price">₹${item.price.toLocaleString()}</div>
+            <div class="cart-qty">
+              <button class="qty-btn" onclick="changeQty(${item.id}, -1)">−</button>
+              <span class="qty-num">${item.qty}</span>
+              <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+              <button class="qty-btn" style="margin-left:8px;background:#1a0a0a;color:#ff4444;" onclick="removeFromCart(${item.id})">🗑</button>
+            </div>
+          </div>
+        </div>`).join('');
+    }
+    const sub   = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    const disc  = cart.length > 0 ? 200 : 0;
+    const total = sub - disc;
+    document.getElementById('cartSubtotal').textContent = '₹' + sub.toLocaleString();
+    document.getElementById('cartDiscount').textContent = disc > 0 ? '-₹' + disc : '₹0';
+    document.getElementById('cartTotal').textContent    = '₹' + total.toLocaleString();
+    const count = cart.reduce((s, i) => s + i.qty, 0);
+    document.getElementById('cartCount').textContent = `🛒 Cart (${count})`;
+  }
+
+  function changeQty(id, delta) {
+    const item = cart.find(i => i.id === id);
+    if (!item) return;
+    item.qty = Math.max(1, item.qty + delta);
+    renderCart();
+  }
+  function removeFromCart(id) {
+    cart = cart.filter(i => i.id !== id);
+    renderCart();
+    showToast('Item removed from cart');
+  }
+
+  // ── ADD TO CART ──────────────────────────────────────────────
+  function addToCart(name, priceStr, icon) {
+    const price = parseInt(priceStr.replace(/[₹,]/g, ''));
+    const ic    = icon || '📦';
+    const existing = cart.find(i => i.name === name);
+    if (existing) { existing.qty++; }
+    else { cart.push({ id: nextId++, name, price, icon: ic, qty: 1 }); }
+    renderCart();
+    showToast(`✓ ${name} added to cart!`);
+  }
+
+  // ── CART OPEN/CLOSE ──────────────────────────────────────────
+  function openCart() {
+    renderCart();
+    document.getElementById('cartSidebar').classList.add('active');
+    document.querySelector('.cart-overlay').classList.add('active');
+  }
+  function closeCart() {
+    document.getElementById('cartSidebar').classList.remove('active');
+    document.querySelector('.cart-overlay').classList.remove('active');
+  }
+
+  // ── WISHLIST ─────────────────────────────────────────────────
+  function toggleWishlist(btn, name) {
+    if (wishlist.has(name)) {
+      wishlist.delete(name);
+      btn.textContent = '♡';
+      btn.style.background = 'rgba(0,0,0,0.5)';
+      btn.style.color = 'var(--text)';
+      showToast(`Removed from wishlist`);
+    } else {
+      wishlist.add(name);
+      btn.textContent = '♥';
+      btn.style.background = '#ff4b4b';
+      btn.style.color = '#fff';
+      showToast(`❤️ ${name} wishlisted!`);
+    }
+  }
+
+  // ── PRODUCT DETAIL MODAL ─────────────────────────────────────
+  function openProduct(id) {
+    const p = products.find(x => x.id === id);
+    if (!p) return;
+    const liked = wishlist.has(p.name);
+    document.getElementById('modalBody').innerHTML = `
+      <div style="display:flex;gap:24px;flex-wrap:wrap;">
+        <div style="flex:1;min-width:200px;background:linear-gradient(135deg,#0d1a2e,#0a1525);
+          border-radius:12px;display:flex;align-items:center;justify-content:center;
+          font-size:7rem;padding:40px;border:1px solid var(--border);">${p.icon}</div>
+        <div style="flex:2;min-width:220px;">
+          <div style="color:var(--neon);font-size:0.75rem;letter-spacing:2px;font-weight:700;text-transform:uppercase;margin-bottom:6px;">${p.brand}</div>
+          <div style="font-size:1.4rem;font-weight:800;color:white;margin-bottom:8px;">${p.name}</div>
+          <div style="color:#ffc107;margin-bottom:6px;">${'★'.repeat(p.rating)}${'☆'.repeat(5-p.rating)} <span style="color:#888;font-size:0.8rem;">(${p.reviews} reviews)</span></div>
+          <div style="margin-bottom:16px;color:var(--text);line-height:1.6;">${p.desc}</div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+            <span style="font-size:1.8rem;font-weight:900;color:white;">₹${p.price.toLocaleString()}</span>
+            <span style="text-decoration:line-through;color:#666;">₹${p.old.toLocaleString()}</span>
+            <span style="background:#1a3a1a;color:#4caf50;padding:4px 10px;border-radius:4px;font-size:0.8rem;font-weight:700;">${p.off}% OFF</span>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <button class="btn-primary" onclick="addToCart('${p.name}','₹${p.price}','${p.icon}');closeModal()">Add to Cart</button>
+            <button class="btn-secondary" onclick="toggleWishlistById(${p.id},this)">
+              ${liked ? '♥ Wishlisted' : '♡ Wishlist'}
+            </button>
+          </div>
+        </div>
+      </div>`;
+    document.getElementById('productModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function toggleWishlistById(id, btn) {
+    const p = products.find(x => x.id === id);
+    if (!p) return;
+    if (wishlist.has(p.name)) {
+      wishlist.delete(p.name);
+      btn.textContent = '♡ Wishlist';
+      showToast('Removed from wishlist');
+    } else {
+      wishlist.add(p.name);
+      btn.textContent = '♥ Wishlisted';
+      showToast('❤️ Added to wishlist!');
+    }
+  }
+  function closeModal() {
+    document.getElementById('productModal').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  // ── PAGES / SECTIONS ─────────────────────────────────────────
+  const sections = ['home','deals','brands','support'];
+  function showPage(page) {
+    sections.forEach(s => {
+      const el = document.getElementById('page-' + s);
+      if (el) el.style.display = 'none';
+    });
+    const target = document.getElementById('page-' + page);
+    if (target) {
+      target.style.display = 'block';
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    // highlight active nav
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.style.color = a.dataset.page === page ? 'var(--neon)' : '';
+    });
+  }
+
+  function scrollToProducts() {
+    showPage('home');
+    setTimeout(() => document.getElementById('products').scrollIntoView({ behavior: 'smooth' }), 100);
+  }
+  function scrollToDeals() {
+    showPage('deals');
+  }
+
+  // ── CHECKOUT ─────────────────────────────────────────────────
+  function checkout() {
+    if (cart.length === 0) { showToast('Cart is empty!'); return; }
+    document.getElementById('cartItems').innerHTML = `
+      <div style="text-align:center;padding:30px 0;">
+        <div style="font-size:3rem;margin-bottom:16px;">✅</div>
+        <div style="color:var(--neon);font-weight:800;font-size:1.1rem;margin-bottom:8px;">Order Placed!</div>
+        <div style="color:var(--text);font-size:0.9rem;">You will receive a confirmation on WhatsApp shortly.</div>
+      </div>`;
+    cart = [];
+    renderCart();
+    showToast('🎉 Order placed successfully!');
+    setTimeout(closeCart, 3000);
+  }
+
+  // ── CATEGORY FILTER ───────────────────────────────────────────
+  function filterCategory(cat) {
+    showPage('home');
+    setTimeout(() => {
+      document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+      showToast(`Showing: ${cat}`);
+    }, 100);
+  }
+
+  // ── TOAST ─────────────────────────────────────────────────────
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  // ── INIT ──────────────────────────────────────────────────────
+  window.onload = function() {
+    renderCart();
+    // hide all non-home pages
+    ['deals','brands','support'].forEach(p => {
+      const el = document.getElementById('page-' + p);
+      if (el) el.style.display = 'none';
+    });
+  };
+</script>
+</body>
+</html>
